@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="data:,"><link rel="preload" as="fetch" href="data/seed.bin" crossorigin><link rel="preload" as="fetch" href="data/hours.bin" crossorigin><title>纽约骑行图谱</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="assets/MiSans-Semibold.min.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="explore.css"><link rel="stylesheet" href="rhythm.css"></head>
+<body class="reading">
+<header>
+
+ <nav aria-label="主要模块">
+ <button data-tab="story" class="on"><svg viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15"/></svg>骑行故事</button>
+ <button data-tab="map"><svg viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zm7-3v15m6-12v15"/></svg>城市地图</button>
+ <button data-tab="net"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7-5m0 12-7-5m10-5v8"/></svg>流动网络</button>
+ <button data-tab="grid"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zm0 6h18M3 15h18M9 3v18m6-18v18"/></svg>节律矩阵</button>
+ </nav>
+ <div class="spacer"></div>
+<div id="readProgress" aria-hidden="true"></div></header>
+<article id="story" aria-labelledby="storyTitle">
+ <div class="cover">
+  <div class="coverMap">
+   <canvas id="panorama" role="img" aria-label="纽约工作日早晚站点净流量，绿色为净流入，红色为净流出"></canvas>
+   <div class="coverNote"><div class="options"><button data-clock="8" class="pressed">08:00</button><button data-clock="18">18:00</button></div>
+   <span>工作日累计</span><span class="gain">＋ 净流入</span><span class="loss">− 净流出</span></div>
+  </div>
+  <div class="coverText">
+   <p class="dateline">Citi Bike　/　2026 年 1 月 — 10 月</p>
+   <h1 id="storyTitle">纽约骑行图谱</h1>
+   <p class="standfirst">基于共享单车数据的城市骑行时空节律与流动网络可视分析</p>
+   <p class="sourceLine">纽约市　<b>40,086,209</b> 次骑行　<i></i>　<b>2,548</b> 个站点</p>
+  </div>
+ </div>
+ <div id="storyline">
+  <div class="storyText">
+  <div class="storyText">
+   <section data-scene="calendar:260" data-chapter="1"><span class="ordinal">第 01 章</span><h2>纽约何时最忙？</h2><p>9月18日，纽约迎来今年前十个月骑行量最高的一天。</p><small>这一天，共享单车骑行量突破21万次。</small></section>
+   <section data-scene="day:8" data-chapter="1"><p><b>工作日与周末，纽约有着不同的骑行节奏。</b></p><small>工作日的骑行集中在早晚两个时段，周末的骑行则在午后达到高峰。</small><small>早上8点，工作日的平均借车量是周末同期的3.38倍。</small><small>到了周末，骑行高峰推迟至下午3点，比工作日晚高峰早两小时。</small></section>
+   <section data-scene="city:8" data-chapter="2"><span class="ordinal">第 02 章</span><h2>不同时段，<br>哪些站点最活跃？</h2><p>早高峰时，车辆集中流入的站点随时间改变。</p><small>清晨 6 点，<span class="stationRef" lang="en">North Moore St &amp; Greenwich St</span>的还车量已超过借车量。到早上 8 点，<span class="stationRef" lang="en">9 Ave &amp; W 33 St</span>累计净流入超过 1 万次。</small></section>
+   <section data-scene="city:12" data-chapter="2"><p><b>随着时间推移，城市中最繁忙的站点也在改变。</b></p><small>正午，借还总量最高的是<span class="stationRef" lang="en">W 21 St &amp; 6 Ave</span>；晚上10点，<span class="stationRef" lang="en">Norfolk St &amp; Broome St</span>成为最繁忙的站点。</small></section>
+   <section data-scene="contrast:18" data-chapter="2"><p><b>然而，最繁忙的站点不一定最失衡。</b></p><small>傍晚6点，<span class="stationRef" lang="en">Pier 61 at Chelsea Piers</span>的借还差额仅为116次。<span class="stationRef" lang="en">Park Ave &amp; E 41 St</span>的借还总量不到它的一半，借车量却比还车量多出6,446次。</small></section>
+   <section data-scene="city:24" data-chapter="3"><span class="ordinal">第 03 章</span><h2>站点的借还失衡<br>何时发生？</h2><p><b>如果只看全天数据，<span class="stationRef" lang="en">W 21 St &amp; 6 Ave</span>几乎实现了借还平衡。</b></p><small>工作日累计借还超过22万次，还车量仅比借车量多294次。</small></section>
+   <section data-scene="week:8" data-chapter="3"><p><b>分时段看，早晚呈现截然不同的借还规律。</b></p><small>在有记录的216个工作日中，早上8点有208天还车多于借车；傍晚6点则有195天借车多于还车。</small></section>
+   <section data-scene="matrix:1" data-chapter="3"><p><b>同一站群里，有些站点的早晚流向恰好相反。</b></p><small>早上 8 点，<span class="stationRef" lang="en">W 21 St &amp; 6 Ave</span> 净流入，<span class="stationRef" lang="en">W 20 St &amp; 8 Ave</span> 净流出。傍晚 6 点，两站的方向都反了。</small></section>
+   <section data-scene="net:0" data-chapter="4"><span class="ordinal">第 04 章</span><h2>车辆从哪里来，<br>又被骑向哪里？</h2><p><b>站点并不是孤立的，它们通过一次次骑行彼此相连。</b></p><small>按站点间的骑行联系，纽约的共享单车站可分为 8 个站群。<span class="stationRef" lang="en">W 21 St &amp; 6 Ave</span>与<span class="stationRef" lang="en">W 20 St &amp; 8 Ave</span>同属A群。</small></section>
+   <section data-scene="flow:0" data-chapter="4"><p><b>每天早晚，<span class="stationRef" lang="en">W 21 St &amp; 6 Ave</span>与数百个站点发生骑行联系。</b></p><small>早上8点，骑往这里的单车来自713个不同的站点；傍晚6点，从这里出发的骑行则通往729个站点。</small></section>
+   <section data-scene="rank:0" data-chapter="4"><p><b>早上单车的主要来源地，并不完全是傍晚的主要目的地。</b></p><small>早晚排名前十的站点中，仅有两个重合。其中，<span class="stationRef" lang="en">W 20 St &amp; 8 Ave</span>位列傍晚热门目的站第四。</small></section>
+   <section data-scene="near:1000" data-chapter="5"><span class="ordinal">第 05 章</span><h2>相邻站点能否<br>形成调度互补？</h2><p><b>两个相距仅531米的站点，早高峰时却有着相反的借还规律。</b></p><small><span class="stationRef" lang="en">W 20 St &amp; 8 Ave</span>有 194 天净流出，<span class="stationRef" lang="en">W 21 St &amp; 6 Ave</span>则有 208 天净流入。</small></section>
+   <section data-scene="pair:1000" data-chapter="5"><p><b>这种互补关系，有多大概率出现在同一天？</b></p><strong>88.7%</strong><p>两站共同活跃的 212 天里，有 188 天是 <span class="stationRef" lang="en">W 20 St &amp; 8 Ave</span> 净流出、<span class="stationRef" lang="en">W 21 St &amp; 6 Ave</span> 净流入。</p><small>早上 8 点至 9 点，两站各有至少一次借车或还车，就算共同活跃一天。</small></section>
+   <section data-scene="explore:1000" data-chapter="5"><p><b>附近站点之间反复出现的借还差异，为车辆调度提供了一种新的观察视角。</b></p><small>通过识别空间上相邻、时间上具有互补性的站点，可以为进一步分析车辆调度需求提供参考。</small><small>以<span class="stationRef" lang="en">W 20 St &amp; 8 Ave</span>为中心，调整搜索半径，寻找同一时段内净流动方向相反的其他站点。</small></section>
+  </div>
+  </div>
+  <figure id="liveFigure">
+   <figcaption id="sceneTitle"></figcaption>
+   <div id="sceneKey"></div>
+   <button id="switchFlow" hidden>查看傍晚去向</button>
+   <div id="scenePlot"><canvas class="storyPlot" role="img" aria-labelledby="sceneTitle"></canvas><canvas id="guideMotion" aria-hidden="true"></canvas><div class="storyTip" hidden></div></div>
+   <div id="sceneRead"></div>
+   <div id="proximity" hidden>
+    <label>直线半径　<input type="range" id="distanceRange" aria-label="邻站搜索半径" min="500" max="2000" step="50" value="1000"> <output id="metres"></output></label>
+    <canvas id="repeatDays" aria-label="两站每日借还净值方向"></canvas>
+   </div>
+  </figure>
+ </div>
+ <div class="storyEnding">
+  <p>现在，开始探索纽约的骑行网络。</p>
+
+  <div id="caseRange"></div>
+  <button id="diagnosis">看看其他站点是否也存在类似的规律。 ↗</button><button id="openCity">全市地图　↗</button>
+  <small>Citi Bike · 2026 年 1–10 月</small>
+ </div>
+</article>
+<div class="toolbar">
+ <div class="finder"><label for="search">⌕</label><input id="search" placeholder="搜索站名或编号" autocomplete="off"><div id="results" hidden></div></div>
+ <button id="box">框选站点</button>
+ <button id="screen">失衡筛查</button>
+ <span id="crumb"></span>
+ <div class="spacer"></div><span id="calc" role="status"></span><button id="reset">重置</button>
+</div>
+<main>
+<section class="stage"><canvas id="graph" aria-label="站点交互图"></canvas>
+ <div class="chapter"><div id="mapLegendPanel"><strong id="title"></strong><span id="subtitle"></span>
+  <div id="metrics" role="group" aria-label="统计指标"><button data-metric="sum">借还总量</button><button data-metric="net">借还净值</button><button data-metric="out">借车量</button><button data-metric="inc">还车量</button></div>
+  <div id="rhTools">
+<div id="rhGrouping" role="group" aria-label="矩阵分组"><button data-by="group">按站群</button><button data-by="type">按节律类型</button></div>
+<button id="rhBack">← 返回矩阵</button></div>
+<div id="gridKey"  hidden></div>
+  <div id="mapKey" aria-label="地图图例">
+   <div><span><i class="inDot"></i>＋ 净流入</span><span><i class="outDot"></i>− 净流出</span><span><i class="zeroDot"></i>借还持平</span></div>
+   <div><span><i class="sizeDot"></i>大圆深色表示差额大</span></div>
+  </div>
+  </div>
+  <section id="mapAnalysis" aria-label="时间分布" hidden>
+   <button id="foldTime" aria-expanded="true" aria-controls="timeCharts"><strong>时间分布</strong><span id="timeScope"></span><b aria-hidden="true">−</b></button>
+   <div id="timeCharts">
+    <div class="chartHeader"><b id="dateHint"></b><span id="dateDetail"></span></div>
+    <canvas id="heatDays" aria-label="每日数量，点选或拖选日期"></canvas>
+    <canvas id="netWeek" aria-label="星期与小时的日均借还净值，点击选择星期和时段"></canvas>
+    <div class="chartHeader"><span id="hourHint"></span><button id="cityCompare" hidden>全市对照</button></div>
+    <canvas id="profiles" aria-label="工作日与周末的每小时日均值"></canvas>
+    <canvas id="netHours" aria-label="逐时净值，正为净流入，负为净流出"></canvas>
+   </div>
+  </section>
+ </div>
+ <div id="canvasTools"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="fit" aria-label="重置缩放" title="恢复视野">⌖</button></div>
+ <div id="tooltip" hidden></div>
+ <div role="group" id="networkBack" aria-label="流动网络返回导航" hidden></div>
+ <div class="stageFoot"><span id="legend"></span><span id="edgeScale"></span>
+
+ </div>
+ <div id="busy"><div class="spin"></div><b>正在读取纽约市骑行记录</b><progress id="percent" value="0" max="10"></progress><span id="progress">在线数据 · 2026 年 1—10 月</span></div>
+</section>
+<aside id="side"></aside>
+</main>
+<footer id="timePanel">
+ <section class="datePane">
+ <div class="row"><strong>日期</strong><input id="from" aria-label="开始日期" type="date" min="2026-01-01" max="2026-10-31" value="2026-01-01">至<input id="to" aria-label="结束日期" type="date" min="2026-01-01" max="2026-10-31" value="2026-10-31"><select id="month" aria-label="选月"><option value="-1">自定义</option><option value="0">全部月份</option></select><span id="dateCount" class="small"></span></div>
+ <div class="timeChart"><canvas id="calendar" aria-label="拖选一个或多个日期"></canvas></div>
+ <div id="weekday" class="row"><button data-day="7">全周</button><button data-day="8">工作日</button><button data-day="9">周末</button></div>
+ </section>
+ <section class="hoursPane">
+ <div class="row"><select id="repeat" aria-label="时段应用方式"><option value="daily">每日时段</option><option value="range">连续区间</option></select><input type="text" id="lo" aria-label="起始时间，小时冒号分钟" value="00:00" maxlength="5">至<input type="text" id="hi" aria-label="截止时间，小时冒号分钟" value="24:00" maxlength="5"><span class="small" id="duration"></span><button id="playHours" title="从所选起点逐小时播放">▶ 播放</button><select id="speed" aria-label="播放速度"><option value="1500">1×</option><option value="750">2×</option><option value="3000">0.5×</option></select></div>
+ <div class="timeChart"><canvas id="hours" aria-label="拖动选择每日骑行时段"></canvas></div>
+ <div class="row" id="preset"><button data-span="0,1440">全天</button><button data-span="420,600">早间 07–10</button><button data-span="1020,1200">晚间 17–20</button><button data-span="1320,120">跨夜 22–02</button></div>
+ </section>
+</footer>
+<div id="toast" hidden role="status"></div>
+<script src="assets/tiles.js"></script><script src="data/stations.js"></script><script src="data/months.js"></script><script src="engine.js"></script><script src="app.js"></script><script src="group-layout.js"></script><script src="draw.js"></script><script src="explore.js"></script><script src="actions.js"></script><script src="data/guide.js"></script><script src="data/rhythm.js"></script><script src="rhythm.js"></script><script src="guide.js"></script>
+</body></html>
